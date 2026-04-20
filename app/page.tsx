@@ -20,7 +20,8 @@ export default function Dashboard() {
       setWeather(data);
 
       if (data.hourly) {
-        const history = data.hourly.time.slice(0, 12).map((t, i) => ({
+        // Correção do erro de tipo: adicionado :any e :number
+        const history = data.hourly.time.slice(0, 12).map((t: any, i: number) => ({
           time: new Date(t).getHours() + 'h',
           temp: data.hourly.temperature_2m[i]
         }));
@@ -43,7 +44,7 @@ export default function Dashboard() {
 
         <header className="mb-10 text-center">
           <h1 className="text-4xl font-extrabold tracking-tight">
-            🌦️Dashboard do clima☀️
+            🌦️ Dashboard do Clima ☀️
           </h1>
           <p className="text-gray-400 mt-2">
             Veja o tempo em tempo real
@@ -57,17 +58,19 @@ export default function Dashboard() {
             <select
               value={station}
               onChange={(e) => setStation(e.target.value)}
-              className="bg-transparent border border-white/30 rounded-lg p-2 text-white focus:outline-none"
+              className="bg-transparent border border-white/30 rounded-lg p-2 text-white focus:outline-none cursor-pointer"
             >
-              <option value="A701" className="text-black">Barrerinhas</option>
+              <option value="A701" className="text-black">Barreirinhas</option>
               <option value="A201" className="text-black">Lago da Pedra</option>
               <option value="A301" className="text-black">Pinheiro</option>
             </select>
           </div>
         </div>
 
-        <WeatherCard data={weather} loading={loading} />
-        <HistoryChart historyData={chartData} />
+        <div className="space-y-6">
+          <WeatherCard data={weather} loading={loading} />
+          <HistoryChart historyData={chartData} />
+        </div>
 
       </div>
     </main>
